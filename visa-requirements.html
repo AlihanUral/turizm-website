@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Requirements | ITS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .visa-section {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+
+        .visa-section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .visa-section h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        .visa-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+            color: #444;
+        }
+
+        .visa-table th,
+        .visa-table td {
+            padding: 1rem;
+            border: 1px solid #eee;
+            text-align: left;
+        }
+
+        .visa-table th {
+            background-color: var(--off-white);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .visa-table tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        .visa-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .visa-grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .country-card {
+            background: var(--off-white);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body style="background-color: #f7f9fa; overflow-x: hidden;">
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+        <div class="modal-form-grid">
+            <div class="form-group"><label>Name Surname</label><input type="text"></div>
+            <div class="form-group"><label>E-Mail</label><input type="email"></div>
+            <div class="form-group"><label>Phone</label><input type="tel"></div>
+            <div class="form-group"><label>Company Name</label><input type="text"></div>
+            <div class="form-group" style="grid-column: span 2;"><label>Messages</label><textarea rows="2"></textarea>
+            </div>
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn"><i class="fas fa-dharmachakra"></i> Submit</button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="#" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link active-pill">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- 1. Navbar with Centered Logo -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                </div>
+            </div>
+            <a href="index.html" class="logo-box-center"><span class="logo-text">ITS</span></a>
+            <div class="nav-right social-links">
+                <a href="#" style="color: #333;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="section" style="padding-top: 12rem; padding-bottom: 4rem; text-align: center;">
+        <div class="container fade-in-up">
+            <h1 style="font-size: 4rem; color: var(--primary-color);">Visa Requirements</h1>
+            <p style="font-size: 1.5rem; color: var(--text-grey);">Comprehensive Turkish Visa Information & Regulations
+            </p>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <section class="section">
+        <div class="container fade-in-up" style="transition-delay: 0.1s;">
+
+            <!-- Section 1 -->
+            <div class="visa-section">
+                <h2>1. Nationals of the following countries can enter Turkey with a valid passport, a visa is not
+                    required.</h2>
+
+                <h3>Up to three months:</h3>
+                <div class="visa-grid-3">
+                    <div class="country-card">ARGENTINA</div>
+                    <div class="country-card">ICELAND</div>
+                    <div class="country-card">NEW ZEALAND</div>
+                    <div class="country-card">BAHAMAS</div>
+                    <div class="country-card">IRAN</div>
+                    <div class="country-card">SAN MARINO</div>
+                    <div class="country-card">BARBADOS</div>
+                    <div class="country-card">ISRAEL</div>
+                    <div class="country-card">SEYCHELLES</div>
+                    <div class="country-card">BELIZE</div>
+                    <div class="country-card">JAMAICA</div>
+                    <div class="country-card">SINGAPORE</div>
+                    <div class="country-card">CHILI</div>
+                    <div class="country-card">JAPAN</div>
+                    <div class="country-card">SOUTH KOREA</div>
+                    <div class="country-card">DENMARK</div>
+                    <div class="country-card">KENYA</div>
+                    <div class="country-card">ST. LUCIA</div>
+                    <div class="country-card">ECUADOR</div>
+                    <div class="country-card">LIECHTENSTEIN</div>
+                    <div class="country-card">SWEDEN</div>
+                    <div class="country-card">FIJI</div>
+                    <div class="country-card">LUXEMBURG</div>
+                    <div class="country-card">SWITZERLAND</div>
+                    <div class="country-card">FINLAND</div>
+                    <div class="country-card">MALAYSIA</div>
+                    <div class="country-card">TRINIDAD & TOBAGO</div>
+                    <div class="country-card">FRANCE</div>
+                    <div class="country-card">MALTA</div>
+                    <div class="country-card">TUNUSIA</div>
+                    <div class="country-card">GRANADA</div>
+                    <div class="country-card">MOROCCO</div>
+                    <div class="country-card">TURKISH REP. OF NORTHERN CYPRUS</div>
+                    <div class="country-card">GREECE</div>
+                    <div class="country-card">MAURITIUS</div>
+                    <div class="country-card">UNITED ARAB EMIRATES</div>
+                    <div class="country-card">GERMANY</div>
+                    <div class="country-card">MONACO</div>
+                    <div class="country-card">VATICAN CITY</div>
+                </div>
+
+                <h3>Up to two months:</h3>
+                <div class="visa-grid-1" style="max-width: 400px;">
+                    <div class="country-card">BOSNIA HERZEGOVINA</div>
+                    <div class="country-card">INDONESIA</div>
+                    <div class="country-card">MACEDONIA</div>
+                    <div class="country-card">REPUBLIC OF CROATIA</div>
+                    <div class="country-card">REPUBLIC OF SLOVENIA</div>
+                    <div class="country-card">ROMANIA</div>
+                </div>
+
+                <h3>Up to one month:</h3>
+                <div class="visa-grid-1" style="max-width: 400px;">
+                    <div class="country-card">BOLIVIA</div>
+                    <div class="country-card">KAZAKHISTAN</div>
+                    <div class="country-card">KYRGYZISTAN</div>
+                    <div class="country-card">REPUBLIC OF SOUTH AFRICA</div>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="visa-section">
+                <h2>2. Nationals of the following countries require visa. A sticker visa can be obtained at border
+                    gates.</h2>
+
+                <h3>Up to three months:</h3>
+                <table class="visa-table">
+                    <thead>
+                        <tr>
+                            <th>Country</th>
+                            <th>Visa Charge</th>
+                            <th>Fee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>AUSTRIA</td>
+                            <td>US $</td>
+                            <td>13.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>AUSTRALIA</td>
+                            <td>US $</td>
+                            <td>20.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>BELGIUM</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>BRAZIL</td>
+                            <td>US $</td>
+                            <td>20.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>CANADA</td>
+                            <td>US $</td>
+                            <td>45.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>HOLLAND</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>IRELAND</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>ITALY</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>PORTUGAL</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>SPAIN</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>UNITED KINGDOM</td>
+                            <td>POUND</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>U.S.A</td>
+                            <td>US $</td>
+                            <td>100.00 / p.p.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Up to one month:</h3>
+                <table class="visa-table">
+                    <thead>
+                        <tr>
+                            <th>Country</th>
+                            <th>Visa Charge</th>
+                            <th>Fee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>AZERBAIJAN</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>ALBANIA</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>BELARUS</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>CHECHOSLAVAKIA</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>ESTONIA</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>GEORGIA</td>
+                            <td>US $</td>
+                            <td>15.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>HUNGARY</td>
+                            <td>US $</td>
+                            <td>20.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>LATVIA</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>LITHVANIA</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>MOLDOVIA</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>NORWAY</td>
+                            <td>US $</td>
+                            <td>20.00 / p.p.</td>
+                        </tr>
+                        <tr>
+                            <td>POLAND</td>
+                            <td>US $</td>
+                            <td>10.00 / p.p.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Nationals of the following countries can obtain a transit visa at border gates up to 72 hours:</h3>
+                <div class="visa-grid-1" style="max-width: 400px;">
+                    <div class="country-card">GUATEMALA</div>
+                    <div class="country-card">JORDAN</div>
+                    <div class="country-card">TAIWAN</div>
+                    <div class="country-card">BULGARIA</div>
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="visa-section">
+                <h2>3. Nationals of the following countries require a visa, which must be obtained from the nearest
+                    Turkish Embassy or consulate before arrival Turkish border gates. Visa cannot be obtained at border
+                    gates.</h2>
+                <div class="visa-grid-3">
+                    <div class="country-card">AFGHANISTAN</div>
+                    <div class="country-card">GUINEA</div>
+                    <div class="country-card">PAPUA NEW GUINEA</div>
+
+                    <div class="country-card">AFRICAN REPUBLIC</div>
+                    <div class="country-card">GUINEA BISSAU</div>
+                    <div class="country-card">PARAGUAY</div>
+
+                    <div class="country-card">ALGERIA</div>
+                    <div class="country-card">GUINEA ECUADOR</div>
+                    <div class="country-card">PERU</div>
+
+                    <div class="country-card">ANDORA</div>
+                    <div class="country-card">GUYANA</div>
+                    <div class="country-card">PHILLIPPINES</div>
+
+                    <div class="country-card">ANGOLA</div>
+                    <div class="country-card">HAITI</div>
+                    <div class="country-card">REP. OF IVORY COAST</div>
+
+                    <div class="country-card">ANTIGUA</div>
+                    <div class="country-card">HONDURAS</div>
+                    <div class="country-card">RUANDA</div>
+
+                    <div class="country-card">ARMENIA</div>
+                    <div class="country-card">HONG KONG</div>
+                    <div class="country-card">QATAR</div>
+
+                    <div class="country-card">BAHRAIN</div>
+                    <div class="country-card">INDIA</div>
+                    <div class="country-card">SAO TE. PRIN.</div>
+
+                    <div class="country-card">BENGLADESH</div>
+                    <div class="country-card">KIRIBATI</div>
+                    <div class="country-card">SAUDIA ARABIA</div>
+
+                    <div class="country-card">BENIN</div>
+                    <div class="country-card">IRAQ</div>
+                    <div class="country-card">SIERA LEONE</div>
+
+                    <div class="country-card">BOTSWANA</div>
+                    <div class="country-card">KUWAIT</div>
+                    <div class="country-card">SENEGAL</div>
+
+                    <div class="country-card">BRUNEI</div>
+                    <div class="country-card">LESETHO</div>
+                    <div class="country-card">ST. CHRISTOPHER NE.</div>
+
+                    <div class="country-card">BURKINA FASO</div>
+                    <div class="country-card">LAOS</div>
+                    <div class="country-card">SOLOMON ISLAND</div>
+
+                    <div class="country-card">BURMA</div>
+                    <div class="country-card">LEBANON</div>
+                    <div class="country-card">SOMALI</div>
+
+                    <div class="country-card">BRUNDI</div>
+                    <div class="country-card">LIBERIA</div>
+                    <div class="country-card">SRI LANKA</div>
+
+                    <div class="country-card">CAMBOCIA</div>
+                    <div class="country-card">LIBYA</div>
+                    <div class="country-card">ST. VINCENT</div>
+
+                    <div class="country-card">CAMEROON</div>
+                    <div class="country-card">MALAGASY</div>
+                    <div class="country-card">SUDAN</div>
+
+                    <div class="country-card">CAPO VERDE</div>
+                    <div class="country-card">MALAWI</div>
+                    <div class="country-card">SURINAM</div>
+
+                    <div class="country-card">CHAD</div>
+                    <div class="country-card">MALDIVE ISLANDS</div>
+                    <div class="country-card">SWAZILAND</div>
+
+                    <div class="country-card">REP. OF CHINA</div>
+                    <div class="country-card">MALI</div>
+                    <div class="country-card">SYRIA</div>
+
+                    <div class="country-card">CIBUTU</div>
+                    <div class="country-card">MAURITANIA</div>
+                    <div class="country-card">TANZANIA</div>
+
+                    <div class="country-card">COLOMBIA</div>
+                    <div class="country-card">MEXICO</div>
+                    <div class="country-card">THAILAND</div>
+
+                    <div class="country-card">CONGO REP.</div>
+                    <div class="country-card">MONGOLIA</div>
+                    <div class="country-card">TOGO</div>
+
+                    <div class="country-card">COSTA RICA</div>
+                    <div class="country-card">MOZAMBIQUE</div>
+                    <div class="country-card">TONGA</div>
+
+                    <div class="country-card">CUBA</div>
+                    <div class="country-card">NAMIBIA</div>
+                    <div class="country-card">TUVALU</div>
+
+                    <div class="country-card">DOMINICA</div>
+                    <div class="country-card">NAURU</div>
+                    <div class="country-card">UGANDA</div>
+
+                    <div class="country-card">DOMINICAN REP.</div>
+                    <div class="country-card">NEPAL</div>
+                    <div class="country-card">URUGUAY</div>
+
+                    <div class="country-card">EGYPT</div>
+                    <div class="country-card">NICARAGUA</div>
+                    <div class="country-card">VANUATU</div>
+
+                    <div class="country-card">EL SALVADOR</div>
+                    <div class="country-card">NIGERIA</div>
+                    <div class="country-card">VENEZUELA</div>
+
+                    <div class="country-card">ETHIOPIA</div>
+                    <div class="country-card">NIGER REP.</div>
+                    <div class="country-card">VIETNAM</div>
+
+                    <div class="country-card">FUEV TAN</div>
+                    <div class="country-card">NORTH AFRICA</div>
+                    <div class="country-card">WEST SAMOA</div>
+
+                    <div class="country-card">GABON</div>
+                    <div class="country-card">NORTH KOREA</div>
+                    <div class="country-card">YEMEN REP.</div>
+
+                    <div class="country-card">GAMBIA</div>
+                    <div class="country-card">OMAN</div>
+                    <div class="country-card">ZAIRE</div>
+
+                    <div class="country-card">GHANA</div>
+                    <div class="country-card">PAKISTAN</div>
+                    <div class="country-card">ZAMBIA</div>
+
+                    <div class="country-card">GREEK CYPRUS</div>
+                    <div class="country-card">PANAMA</div>
+                    <div class="country-card">ZIMBABWE</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2026 All Rights Reserved
+                    </p>
+                </div>
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Buyukdere Caddesi, Kaya Aldogan Sokak No: 12/1 80300
+                        Zincirlikuyu – Istanbul</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 275 18 70</p>
+                    <p style="color: var(--text-grey);">dailycitytours@itstourism.com</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

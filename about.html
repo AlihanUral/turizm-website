@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ITS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: #f7f9fa; overflow-x: hidden;">
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+        <div class="modal-form-grid">
+            <div class="form-group"><label>Name Surname</label><input type="text"></div>
+            <div class="form-group"><label>E-Mail</label><input type="email"></div>
+            <div class="form-group"><label>Phone</label><input type="tel"></div>
+            <div class="form-group"><label>Company Name</label><input type="text"></div>
+            <div class="form-group" style="grid-column: span 2;"><label>Messages</label><textarea rows="2"></textarea>
+            </div>
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn"><i class="fas fa-dharmachakra"></i> Submit</button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="shipping-services.html" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link active-pill">About Us</a>
+            <a href="info-key.html" class="menu-link">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- 1. Navbar with Centered Logo -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                </div>
+            </div>
+            <a href="index.html" class="logo-box-center"><span class="logo-text">ITS</span></a>
+            <div class="nav-right social-links">
+                <a href="#" style="color: #333;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="section" style="padding-top: 12rem; padding-bottom: 4rem; text-align: center;">
+        <div class="container fade-in-up">
+            <h1 style="font-size: 4rem; color: var(--primary-color);">About ITS</h1>
+            <p style="font-size: 1.5rem; color: var(--text-grey);">Founded 1966. Excellence in Tourism.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container fade-in-up" style="transition-delay: 0.1s;">
+            <div style="max-width: 900px; margin: 0 auto; color: #555; line-height: 1.8; font-size: 1.2rem;">
+                <p style="margin-bottom: 1.5rem;">
+                    ITS is one of Turkey’s premier tourism companies, specializing in cruise and incentive tourism. ITS
+                    customers enjoy not only 25 years of experience, but also a range of exclusive services. From custom
+                    check-in desks at ports across Turkey to efficient transfers, hotel stays and more, ITS
+                    professionalism ensures your passengers’ satisfaction. But ITS offers much more than just expertise,
+                    all backed by a fulltime staff of over 50 professionals and the best guides in the business.
+                </p>
+                <p style="margin-bottom: 2rem;">
+                    That means that ITS ground handling is about more than just getting your passengers on and off the
+                    vessel. It includes a range of shore excursions, extension tours, overland excursions and more. ITS
+                    also offers imaginative and creative incentives, whether as part of a cruise package or as a
+                    stand-alone program. Explore our site, get to know us and then please get in touch to get access to
+                    the secure portions of the site, and also to receive our exclusive multi-media introduction to ITS
+                    and Turkey.
+                </p>
+                <div style="text-align: center;">
+                    <button class="btn btn-red-pill fade-in-up" onclick="openContactModal()"
+                        style="border:none; cursor:pointer;">
+                        <i class="fas fa-handshake"></i> Be Our Partner
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2026 All Rights Reserved
+                    </p>
+                </div>
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Buyukdere Caddesi, Kaya Aldogan Sokak No: 12/1 80300
+                        Zincirlikuyu – Istanbul</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 275 18 70</p>
+                    <p style="color: var(--text-grey);">dailycitytours@itstourism.com</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

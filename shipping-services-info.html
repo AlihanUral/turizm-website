@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Services - ITS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gh-list-item {
+            font-size: 1.6rem;
+            color: #555;
+            margin-bottom: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .gh-list-item:hover {
+            color: var(--primary-color);
+            cursor: pointer;
+            transform: translateX(10px);
+        }
+
+        .gh-see-all {
+            font-size: 1.2rem;
+            color: #888;
+            font-weight: 500;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .gh-see-all:hover {
+            color: var(--primary-color);
+        }
+
+        .ribbon-svg {
+            position: absolute;
+            right: -5%;
+            top: -10%;
+            height: 120vh;
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) {
+            .gh-layout {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem !important;
+            }
+
+            .gh-image-box {
+                margin-bottom: 2rem;
+            }
+
+            .gh-list-item {
+                justify-content: center;
+            }
+
+            .ribbon-svg {
+                opacity: 0.2;
+                right: -50%;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: #f7f9fa; overflow-x: hidden;">
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+
+        <div class="modal-form-grid">
+            <div class="form-group">
+                <label>Name Surname</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>E-Mail</label>
+                <input type="email">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel">
+            </div>
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Messages</label>
+                <textarea rows="2"></textarea>
+            </div>
+        </div>
+
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn">
+                <i class="fas fa-dharmachakra"></i> Submit
+            </button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="shipping-services.html" class="menu-link active-pill">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- 1. Navbar with Centered Red Logo Box -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left: Hamburger (Dark color for light background) -->
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                </div>
+            </div>
+
+            <!-- Center: Red Logo Box -->
+            <a href="index.html" class="logo-box-center">
+                <span class="logo-text">ITS</span>
+            </a>
+
+            <!-- Right: Social Icons -->
+            <div class="nav-right social-links">
+                <a href="#" style="color: #333;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        .dm-layout-wrapper {
+            background-color: #f7f9fa;
+            /* Consistent light background */
+        }
+
+        /* The Extraordinary Hero area specific to the page */
+        .dm-hero {
+            background: linear-gradient(135deg, rgba(11, 44, 74, 0.95) 0%, rgba(11, 44, 74, 0.7) 100%), url('https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?q=80&w=2073&auto=format&fit=crop') center/cover;
+            padding: 14rem 0 8rem 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dm-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, #f7f9fa, transparent);
+        }
+
+        .dm-hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 1rem;
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .dm-hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--tura-red);
+            border-radius: 2px;
+        }
+
+        .dm-hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+
+        /* Container for the 2-column split */
+        .dm-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            /* Sits slightly over the hero section */
+            transform: translateY(-80px);
+            position: relative;
+            z-index: 10;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Premium Sidebar Styling */
+        .dm-sidebar {
+            background-color: #f8fafc;
+            /* Very subtle grey/blue */
+            padding: 3rem 0;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .dm-sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .dm-sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            color: #475569;
+            font-weight: 700;
+            font-size: 1.15rem;
+            text-decoration: none;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .dm-sidebar-link i {
+            margin-right: 1rem;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            transition: all 0.4s ease;
+        }
+
+        .dm-sidebar-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--tura-red);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: center;
+        }
+
+        .dm-sidebar-link:hover,
+        .dm-sidebar-link.active-sidebar {
+            color: var(--primary-color);
+            background-color: white;
+            padding-left: 3rem;
+        }
+
+        .dm-sidebar-link:hover::before,
+        .dm-sidebar-link.active-sidebar::before {
+            transform: scaleY(1);
+        }
+
+        .dm-sidebar-link:hover i,
+        .dm-sidebar-link.active-sidebar i {
+            color: var(--tura-red);
+            transform: translateX(5px);
+        }
+
+        /* The Premium Content Area */
+        .dm-content {
+            padding: 5rem 6rem;
+            background: white;
+            position: relative;
+        }
+
+        /* Subtle background watermark icon */
+        .dm-content::before {
+            content: '\f21a';
+            /* Ship icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            font-size: 20rem;
+            color: #f8fafc;
+            /* Barely visible */
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .editorial-text {
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #334155;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1.5rem;
+        }
+
+
+
+        @media (max-width: 1024px) {
+            .dm-grid {
+                grid-template-columns: 1fr;
+                transform: translateY(0);
+                border-radius: 0;
+            }
+
+            .dm-sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                display: flex;
+                overflow-x: auto;
+                padding: 1rem 0;
+            }
+
+            .dm-sidebar-nav {
+                display: flex;
+                white-space: nowrap;
+            }
+
+            .dm-sidebar-link {
+                border-bottom: none;
+                border-right: 1px solid #f1f5f9;
+                padding: 1rem 1.5rem;
+            }
+
+            .dm-sidebar-link::before {
+                top: auto;
+                bottom: 0;
+                width: 100%;
+                height: 3px;
+                transform: scaleX(0);
+            }
+
+            .dm-sidebar-link:hover::before,
+            .dm-sidebar-link.active-sidebar::before {
+                transform: scaleX(1);
+            }
+
+            .dm-sidebar-link:hover,
+            .dm-sidebar-link.active-sidebar {
+                padding-left: 1.5rem;
+            }
+
+            .dm-hero {
+                padding: 10rem 0 4rem 0;
+            }
+
+            .dm-hero-title {
+                font-size: 3rem;
+            }
+
+            .dm-content {
+                padding: 3rem 2rem;
+            }
+        }
+    </style>
+
+    <!-- Page Hero Banner -->
+    <header class="dm-hero">
+        <div class="container fade-in-up">
+            <h1 class="dm-hero-title">
+                Shipping <span style="font-style: italic; font-weight: 300;">Services</span>
+            </h1>
+            <p class="dm-hero-subtitle">Seamless Cooperation and Coordination</p>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="dm-layout-wrapper">
+        <div class="dm-grid fade-in-up" style="transition-delay: 0.1s;">
+
+            <!-- Left Sidebar -->
+            <aside class="dm-sidebar">
+                <ul class="dm-sidebar-nav">
+                    <li><a href="ports.html" class="dm-sidebar-link"><i class="fas fa-anchor"></i> Ports</a></li>
+                    <li><a href="general-regulations.html" class="dm-sidebar-link"><i class="fas fa-file-contract"></i>
+                            General Regulations</a></li>
+                    <li><a href="navigating-dardanelles.html" class="dm-sidebar-link"><i class="fas fa-water"></i>
+                            Navigating in the Dardanelles & Bosphorus</a>
+                    </li>
+                    <li><a href="emergency-numbers.html" class="dm-sidebar-link"><i class="fas fa-phone-alt"></i>
+                            Emergency Numbers</a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Right Content -->
+            <main class="dm-content">
+                <p class="editorial-text">
+                    Port Agency Services at ITS are a natural outgrowth of our Ground Handling operations. Port Agency
+                    Services are provided only for cruise lines, and their objective is not to be an independent profit
+                    center but, rather, to add value to our core Ground Handling business by making port-calls smoother
+                    and more efficient. Cruise lines and cruise liners have special needs which port agents accustomed
+                    to working with regular commercial vessels simply cannot appreciate.
+                </p>
+                <p class="editorial-text">
+                    Basically, what it all comes down to is ensuring seamless cooperation and coordination between Port
+                    Agency and Ground Handling. ITS brought Port Agency in-house in order to guarantee that there would
+                    be the full communication and absolute responsiveness in Port Agency Services necessary to guarantee
+                    the Ground Handling operation would operate under optimal conditions. After all, the right hand has
+                    to know what the left is doing.
+                </p>
+                <p class="editorial-text">
+                    Does the unexpected never happen? Of course not, but when it does, ITS is able to respond as quickly
+                    as possible, which means that, likely as not, passengers are never even aware that there might have
+                    been a problem. And, when passengers themselves have problems, like a delayed or missed flight, it
+                    means we can fly them to the next port-of-call just in time to meet their cruise, minimizing the
+                    impact of a delayed or missed flight on their holiday.
+                </p>
+                <p class="editorial-text" style="margin-bottom: 0;">
+                    For you, the cruise-line operator, what all of this means is that your life is easier. You deal with
+                    the same team of professionals for Port Agency and Ground Handling. You have the confidence of
+                    knowing you are working with experts who have over 20 years experience serving the cruise industry.
+                    Of course, what really makes your life the easiest is satisfied passengers, and satisfying
+                    passengers is exactly the reason why we have built an integrated operations that provides specialist
+                    Port Agency Services and Ground Handling.
+                </p>
+            </main>
+        </div>
+    </div>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2025 All Rights Reserved
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Cumhuriyet Cad. Elmadağ Han No: 32<br>K: 7 Şişli – Istanbul
+                        34367</p>
+                </div>
+
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 241 2700</p>
+                    <p style="color: var(--text-grey);">info@turaturizm.com</p>
+                </div>
+
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('side-menu');
+            const overlay = document.getElementById('menu-overlay');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

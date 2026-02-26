@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info Key | ITS</title>
+    <!-- Modern Fonts matching the reference -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+
+        <div class="modal-form-grid">
+            <div class="form-group">
+                <label>Name Surname</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>E-Mail</label>
+                <input type="email">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel">
+            </div>
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Messages</label>
+                <textarea rows="2"></textarea>
+            </div>
+        </div>
+
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn">
+                <i class="fas fa-dharmachakra"></i> Submit
+            </button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="#" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link active-pill">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+
+    <!-- 1. Navbar with Centered Red Logo Box -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <!-- Left: Hamburger -->
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Center: Red Logo Box -->
+            <a href="index.html" class="logo-box-center">
+                <span class="logo-text">ITS</span>
+            </a>
+
+            <!-- Right: Social Icons -->
+            <div class="nav-right social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Info Key Main Content -->
+    <section class="infokey-dynamic-wrapper">
+
+        <!-- Central City List -->
+        <ul class="infokey-dynamic-list">
+            <li class="infokey-dynamic-item" data-target="img-istanbul-1" data-target2="img-istanbul-2">
+                <a href="info-key-istanbul.html"
+                    style="color: inherit; text-decoration: none; display: block;">İstanbul</a>
+            </li>
+            <li class="infokey-dynamic-item" data-target="img-canakkale-1" data-target2="img-canakkale-2">
+                Gallipoli/Çanakkale</li>
+            <li class="infokey-dynamic-item" data-target="img-izmir-1" data-target2="img-izmir-2">Ephesus/Selçuk</li>
+            <li class="infokey-dynamic-item" data-target="img-denizli-1" data-target2="img-denizli-2">Pamukkale</li>
+            <li class="infokey-dynamic-item" data-target="img-cappadocia-1" data-target2="img-cappadocia-2">Cappadocia
+            </li>
+            <li class="infokey-dynamic-item" data-target="img-kas-1" data-target2="img-kas-2">Kaş</li>
+            <li class="infokey-dynamic-item" data-target="img-bozcaada-1" data-target2="img-bozcaada-2">Bozcaada</li>
+            <li class="infokey-dynamic-item" data-target="img-sirince-1" data-target2="img-sirince-2">Şirince</li>
+            <li class="infokey-dynamic-item" data-target="img-antalya-1" data-target2="img-antalya-2">Antalya</li>
+            <li class="infokey-dynamic-item" data-target="img-alanya-1" data-target2="img-alanya-2">Alanya</li>
+            <li class="infokey-dynamic-item" data-target="img-bodrum-1" data-target2="img-bodrum-2">Bodrum</li>
+            <li class="infokey-dynamic-item" data-target="img-fethiye-1" data-target2="img-fethiye-2">Fethiye</li>
+            <li class="infokey-dynamic-item" data-target="img-troy-1" data-target2="img-troy-2">Troy</li>
+            <li class="infokey-dynamic-item" data-target="img-bursa-1" data-target2="img-bursa-2">Bursa</li>
+            <li class="infokey-dynamic-item" data-target="img-dikili-1" data-target2="img-dikili-2">Dikili</li>
+            <li class="infokey-dynamic-item" data-target="img-iskenderun-1" data-target2="img-iskenderun-2">Iskenderun
+            </li>
+            <li class="infokey-dynamic-item" data-target="img-iznik-1" data-target2="img-iznik-2">Iznik</li>
+            <li class="infokey-dynamic-item" data-target="img-kusadasi-1" data-target2="img-kusadasi-2">Kusadasi</li>
+            <li class="infokey-dynamic-item" data-target="img-marmaris-1" data-target2="img-marmaris-2">Marmaris</li>
+            <li class="infokey-dynamic-item" data-target="img-mersin-1" data-target2="img-mersin-2">Mersin</li>
+            <li class="infokey-dynamic-item" data-target="img-trabzon-1" data-target2="img-trabzon-2">Trabzon</li>
+            <li class="infokey-dynamic-item" data-target="img-ankara-1" data-target2="img-ankara-2">Ankara</li>
+        </ul>
+
+        <!-- Floating Dynamic Images: Top Right (1) and Bottom Left (2) -->
+        <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a083f?q=80&w=800&auto=format&fit=crop"
+            id="img-istanbul-1" class="infokey-dynamic-image pos-top-right" alt="Istanbul TR">
+        <img src="" id="img-istanbul-2" class="infokey-dynamic-image pos-bottom-left" alt="Istanbul BL">
+
+        <img src="https://images.unsplash.com/photo-1622587853578-dd1bf9608d26?q=80&w=800&auto=format&fit=crop"
+            id="img-canakkale-1" class="infokey-dynamic-image pos-top-right" alt="Canakkale TR">
+        <img src="" id="img-canakkale-2" class="infokey-dynamic-image pos-bottom-left" alt="Canakkale BL">
+
+        <img src="https://images.unsplash.com/photo-1590059530402-dd4a445cb40e?q=80&w=800&auto=format&fit=crop"
+            id="img-izmir-1" class="infokey-dynamic-image pos-top-right" alt="Izmir TR">
+        <img src="" id="img-izmir-2" class="infokey-dynamic-image pos-bottom-left" alt="Izmir BL">
+
+        <img src="https://images.unsplash.com/photo-1555883000-7634f1ecbc1b?q=80&w=800&auto=format&fit=crop"
+            id="img-denizli-1" class="infokey-dynamic-image pos-top-right" alt="Denizli TR">
+        <img src="" id="img-denizli-2" class="infokey-dynamic-image pos-bottom-left" alt="Denizli BL">
+
+        <img src="https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?q=80&w=800&auto=format&fit=crop"
+            id="img-cappadocia-1" class="infokey-dynamic-image pos-top-right" alt="Cappadocia TR">
+        <img src="" id="img-cappadocia-2" class="infokey-dynamic-image pos-bottom-left" alt="Cappadocia BL">
+
+        <img src="https://images.unsplash.com/photo-1601006526978-43d9eb7ce3cb?q=80&w=800&auto=format&fit=crop"
+            id="img-kas-1" class="infokey-dynamic-image pos-top-right" alt="Kas TR">
+        <img src="" id="img-kas-2" class="infokey-dynamic-image pos-bottom-left" alt="Kas BL">
+
+        <img src="https://images.unsplash.com/photo-1596765792019-21bf2bc9687e?q=80&w=800&auto=format&fit=crop"
+            id="img-bozcaada-1" class="infokey-dynamic-image pos-top-right" alt="Bozcaada TR">
+        <img src="" id="img-bozcaada-2" class="infokey-dynamic-image pos-bottom-left" alt="Bozcaada BL">
+
+        <img src="https://images.unsplash.com/photo-1599818814777-6d2712be1d95?q=80&w=800&auto=format&fit=crop"
+            id="img-sirince-1" class="infokey-dynamic-image pos-top-right" alt="Sirince TR">
+        <img src="" id="img-sirince-2" class="infokey-dynamic-image pos-bottom-left" alt="Sirince BL">
+
+        <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=800&auto=format&fit=crop"
+            id="img-antalya-1" class="infokey-dynamic-image pos-top-right" alt="Antalya TR">
+        <img src="" id="img-antalya-2" class="infokey-dynamic-image pos-bottom-left" alt="Antalya BL">
+
+        <img src="https://images.unsplash.com/photo-1627997930335-e1a5f64b3ddf?q=80&w=800&auto=format&fit=crop"
+            id="img-alanya-1" class="infokey-dynamic-image pos-top-right" alt="Alanya TR">
+        <img src="" id="img-alanya-2" class="infokey-dynamic-image pos-bottom-left" alt="Alanya BL">
+
+        <img src="https://images.unsplash.com/photo-1589552178385-d8fb74fd78a0?q=80&w=800&auto=format&fit=crop"
+            id="img-bodrum-1" class="infokey-dynamic-image pos-top-right" alt="Bodrum TR">
+        <img src="" id="img-bodrum-2" class="infokey-dynamic-image pos-bottom-left" alt="Bodrum BL">
+
+        <img src="https://images.unsplash.com/photo-1558500201-9a9ec798a7ea?q=80&w=800&auto=format&fit=crop"
+            id="img-fethiye-1" class="infokey-dynamic-image pos-top-right" alt="Fethiye TR">
+        <img src="" id="img-fethiye-2" class="infokey-dynamic-image pos-bottom-left" alt="Fethiye BL">
+
+        <img src="https://images.unsplash.com/photo-1622587853578-dd1bf9608d26?q=80&w=800&auto=format&fit=crop"
+            id="img-troy-1" class="infokey-dynamic-image pos-top-right" alt="Troy TR">
+        <img src="" id="img-troy-2" class="infokey-dynamic-image pos-bottom-left" alt="Troy BL">
+
+        <img src="https://images.unsplash.com/photo-1584102986386-8ab9be116035?q=80&w=800&auto=format&fit=crop"
+            id="img-bursa-1" class="infokey-dynamic-image pos-top-right" alt="Bursa TR">
+        <img src="" id="img-bursa-2" class="infokey-dynamic-image pos-bottom-left" alt="Bursa BL">
+
+        <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0f1?q=80&w=800&auto=format&fit=crop"
+            id="img-dikili-1" class="infokey-dynamic-image pos-top-right" alt="Dikili TR">
+        <img src="" id="img-dikili-2" class="infokey-dynamic-image pos-bottom-left" alt="Dikili BL">
+
+        <img src="https://images.unsplash.com/photo-1628173516104-18d2a6cf497c?q=80&w=800&auto=format&fit=crop"
+            id="img-iskenderun-1" class="infokey-dynamic-image pos-top-right" alt="Iskenderun TR">
+        <img src="" id="img-iskenderun-2" class="infokey-dynamic-image pos-bottom-left" alt="Iskenderun BL">
+
+        <img src="https://images.unsplash.com/photo-1628629555184-7acbcfbc82cf?q=80&w=800&auto=format&fit=crop"
+            id="img-iznik-1" class="infokey-dynamic-image pos-top-right" alt="Iznik TR">
+        <img src="" id="img-iznik-2" class="infokey-dynamic-image pos-bottom-left" alt="Iznik BL">
+
+        <img src="https://images.unsplash.com/photo-1599818814777-6d2712be1d95?q=80&w=800&auto=format&fit=crop"
+            id="img-kusadasi-1" class="infokey-dynamic-image pos-top-right" alt="Kusadasi TR">
+        <img src="" id="img-kusadasi-2" class="infokey-dynamic-image pos-bottom-left" alt="Kusadasi BL">
+
+        <img src="https://images.unsplash.com/photo-1627885065464-9ed615dcdfc3?q=80&w=800&auto=format&fit=crop"
+            id="img-marmaris-1" class="infokey-dynamic-image pos-top-right" alt="Marmaris TR">
+        <img src="" id="img-marmaris-2" class="infokey-dynamic-image pos-bottom-left" alt="Marmaris BL">
+
+        <img src="https://images.unsplash.com/photo-1624683059885-adab5e1140cc?q=80&w=800&auto=format&fit=crop"
+            id="img-mersin-1" class="infokey-dynamic-image pos-top-right" alt="Mersin TR">
+        <img src="" id="img-mersin-2" class="infokey-dynamic-image pos-bottom-left" alt="Mersin BL">
+
+        <img src="https://images.unsplash.com/photo-1629828453444-245c36af7355?q=80&w=800&auto=format&fit=crop"
+            id="img-trabzon-1" class="infokey-dynamic-image pos-top-right" alt="Trabzon TR">
+        <img src="" id="img-trabzon-2" class="infokey-dynamic-image pos-bottom-left" alt="Trabzon BL">
+
+        <img src="https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=800&auto=format&fit=crop"
+            id="img-ankara-1" class="infokey-dynamic-image pos-top-right" alt="Ankara TR">
+        <img src="" id="img-ankara-2" class="infokey-dynamic-image pos-bottom-left" alt="Ankara BL">
+
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2026 All Rights Reserved
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Buyukdere Caddesi, Kaya Aldogan Sokak<br>No. 12/1 80300
+                        Zincirlikuyu - Istanbul - Turkey</p>
+                </div>
+
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 275 18 70 (18 lines)</p>
+                    <p style="color: var(--text-grey);">dailycitytours@itstourism.com</p>
+                </div>
+
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+
+        // Dynamic 2-Image Hover Logic for Info Key
+        document.addEventListener('DOMContentLoaded', () => {
+            const listItems = document.querySelectorAll('.infokey-dynamic-item');
+
+            listItems.forEach(item => {
+                const targetId1 = item.getAttribute('data-target');
+                const targetId2 = item.getAttribute('data-target2');
+                const targetImg1 = document.getElementById(targetId1);
+                const targetImg2 = document.getElementById(targetId2);
+
+                item.addEventListener('mouseenter', () => {
+                    // Hide all images quickly
+                    document.querySelectorAll('.infokey-dynamic-image').forEach(img => img.classList.remove('active'));
+                    // Show corresponding images if they exist
+                    if (targetImg1) targetImg1.classList.add('active');
+                    if (targetImg2) targetImg2.classList.add('active');
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    if (targetImg1) targetImg1.classList.remove('active');
+                    if (targetImg2) targetImg2.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

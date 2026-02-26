@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istanbul - Info Key</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gh-list-item {
+            font-size: 1.6rem;
+            color: #555;
+            margin-bottom: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .gh-list-item:hover {
+            color: var(--primary-color);
+            cursor: pointer;
+            transform: translateX(10px);
+        }
+
+        .gh-see-all {
+            font-size: 1.2rem;
+            color: #888;
+            font-weight: 500;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .gh-see-all:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 900px) {
+            .gh-layout {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem !important;
+            }
+
+            .gh-image-box {
+                margin-bottom: 2rem;
+            }
+
+            .gh-list-item {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: #f7f9fa; overflow-x: hidden;">
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+
+        <div class="modal-form-grid">
+            <div class="form-group">
+                <label>Name Surname</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>E-Mail</label>
+                <input type="email">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel">
+            </div>
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Messages</label>
+                <textarea rows="2"></textarea>
+            </div>
+        </div>
+
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn">
+                <i class="fas fa-dharmachakra"></i> Submit
+            </button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="shipping-services.html" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link active-pill">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- 1. Navbar with Centered Red Logo Box -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left: Hamburger (Dark color for light background) -->
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                </div>
+            </div>
+
+            <!-- Center: Red Logo Box -->
+            <a href="index.html" class="logo-box-center">
+                <span class="logo-text">ITS</span>
+            </a>
+
+            <!-- Right: Social Icons -->
+            <div class="nav-right social-links">
+                <a href="#" style="color: #333;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        .dm-layout-wrapper {
+            background-color: #f7f9fa;
+            /* Consistent light background */
+        }
+
+        /* The Extraordinary Hero area specific to the page */
+        .dm-hero {
+            background: linear-gradient(135deg, rgba(11, 44, 74, 0.92) 0%, rgba(11, 44, 74, 0.65) 100%), url('https://images.unsplash.com/photo-1599640845513-262d5d39580b?q=80&w=2070&auto=format&fit=crop') center center/cover;
+            padding: 12rem 0 5rem 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dm-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, #f7f9fa, transparent);
+        }
+
+        .dm-hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 1rem;
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .dm-hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--tura-red);
+            border-radius: 2px;
+        }
+
+        .dm-hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+
+        /* Container for the 2-column split */
+        .dm-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            transform: translateY(0);
+            position: relative;
+            z-index: 10;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Premium Sidebar Styling */
+        .dm-sidebar {
+            background-color: #f8fafc;
+            /* Very subtle grey/blue */
+            padding: 3rem 0;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .dm-sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .dm-sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            color: #475569;
+            font-weight: 700;
+            font-size: 1.15rem;
+            text-decoration: none;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .dm-sidebar-link i {
+            margin-right: 1rem;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            transition: all 0.4s ease;
+        }
+
+        .dm-sidebar-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--tura-red);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: center;
+        }
+
+        .dm-sidebar-link:hover,
+        .dm-sidebar-link.active-sidebar {
+            color: var(--primary-color);
+            background-color: white;
+            padding-left: 3rem;
+        }
+
+        .dm-sidebar-link:hover::before,
+        .dm-sidebar-link.active-sidebar::before {
+            transform: scaleY(1);
+        }
+
+        .dm-sidebar-link:hover i,
+        .dm-sidebar-link.active-sidebar i {
+            color: var(--tura-red);
+            transform: translateX(5px);
+        }
+
+        /* The Premium Content Area */
+        .dm-content {
+            padding: 5rem 6rem;
+            background: white;
+            position: relative;
+        }
+
+        .editorial-text {
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #334155;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Accordion sidebar styles */
+        .dm-sidebar-accordion .dm-sidebar-link {
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .dm-sidebar-accordion .dm-sidebar-link .acc-icon {
+            margin-right: 0;
+            margin-left: auto;
+            transition: transform 0.3s ease;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        .dm-sidebar-accordion.open .dm-sidebar-link .acc-icon {
+            transform: rotate(180deg);
+            color: var(--tura-red);
+        }
+
+        .dm-sub-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            background: #eef2f7;
+        }
+
+        .dm-sidebar-accordion.open .dm-sub-nav {
+            max-height: 200px;
+        }
+
+        .dm-sub-nav li a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.8rem 2.5rem 0.8rem 3.5rem;
+            font-size: 1rem;
+            color: #64748b;
+            text-decoration: none;
+            border-bottom: 1px solid #e2e8f0;
+            transition: color 0.3s ease, background 0.3s ease;
+        }
+
+        .dm-sub-nav li a:hover {
+            color: var(--primary-color);
+            background: white;
+        }
+
+        .dm-sub-nav li a i {
+            font-size: 0.5rem;
+            color: var(--primary-color);
+        }
+
+
+        @media (max-width: 1024px) {
+            .dm-grid {
+                grid-template-columns: 1fr;
+                transform: translateY(0);
+                border-radius: 0;
+            }
+
+            .dm-sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                display: flex;
+                overflow-x: auto;
+                padding: 1rem 0;
+            }
+
+            .dm-sidebar-nav {
+                display: flex;
+                white-space: nowrap;
+            }
+
+            .dm-sidebar-link {
+                border-bottom: none;
+                border-right: 1px solid #f1f5f9;
+                padding: 1rem 1.5rem;
+            }
+
+            .dm-sidebar-link::before {
+                top: auto;
+                bottom: 0;
+                width: 100%;
+                height: 3px;
+                transform: scaleX(0);
+            }
+
+            .dm-sidebar-link:hover::before,
+            .dm-sidebar-link.active-sidebar::before {
+                transform: scaleX(1);
+            }
+
+            .dm-sidebar-link:hover,
+            .dm-sidebar-link.active-sidebar {
+                padding-left: 1.5rem;
+            }
+
+            .dm-hero {
+                padding: 10rem 0 4rem 0;
+            }
+
+            .dm-hero-title {
+                font-size: 3rem;
+            }
+
+            .dm-content {
+                padding: 3rem 2rem;
+            }
+
+            .overland-inner-grid {
+                flex-direction: column;
+            }
+
+            .overland-right-box {
+                width: 100% !important;
+                border-left: none !important;
+                border-top: 1px solid #e2e8f0;
+            }
+        }
+    </style>
+
+    <!-- Modern Fullscreen Hero for Istanbul -->
+    <header class="dm-hero"
+        style="background: url('https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=2000&auto=format&fit=crop') center center/cover; padding: 15rem 0 10rem 0; text-align: left;">
+        <div class="container fade-in-up" style="max-width: 1300px;">
+            <h1 class="dm-hero-title"
+                style="font-size: 5rem; font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">
+                ISTANBUL
+            </h1>
+            <p style="color: white; font-size: 1rem; margin-top: 1rem; opacity: 0.9;">Home <i class="fas fa-arrow-right"
+                    style="font-size: 0.8rem; margin: 0 0.5rem;"></i> Destination <i class="fas fa-arrow-right"
+                    style="font-size: 0.8rem; margin: 0 0.5rem;"></i> ISTANBUL</p>
+        </div>
+    </header>
+
+    <!-- Main Istanbul Content Wrapper -->
+    <div style="background-color: #fafafa; padding: 6rem 0;">
+        <div class="container"
+            style="max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 6rem;">
+            <!-- Left: Image -->
+            <div>
+                <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?q=80&w=1000&auto=format&fit=crop"
+                    alt="Bosphorus View"
+                    style="width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+            </div>
+            <!-- Right: Text Content -->
+            <div>
+                <h2
+                    style="font-size: 2rem; color: #222; font-weight: 800; line-height: 1.4; margin-bottom: 2rem; font-family: 'Outfit', sans-serif;">
+                    Istanbul, a city located on the shores of the Bosphorus, nestled between the continents of Europe
+                    and Asia. Its strategic position has historically made it a significant hub for trade and culture.
+                    With a history dating back to the 7th century BC, Istanbul has served as the capital of various
+                    empires including the Roman, Byzantine, and Ottoman. The Bosphorus, a magnificent waterway dividing
+                    the city, stands as one of its iconic symbols. Boat tours along the Bosphorus offer a fantastic way
+                    to explore the city and its breathtaking views.
+                </h2>
+                <p style="font-size: 1rem; color: #666; line-height: 1.8;">
+                    Istanbul's historical richness is evident in its magnificent landmarks such as the Topkapi Palace,
+                    Hagia Sophia, and the Blue Mosque. The Grand Bazaar, one of the world's oldest and largest covered
+                    markets, is located in the heart of the city. Istanbul's geographical landscape includes lush hills
+                    along the Bosphorus shores and natural getaway spots like Büyükada in the Princes' Islands group.
+                    Istanbul offers a blend of historical heritage and natural beauty, inviting visitors to explore its
+                    unique stories and attractions.
+                </p>
+                <div style="margin-top: 3rem;">
+                    <p style="font-size: 1.2rem; color: #333; font-weight: 600; margin-bottom: 1rem;">
+                        From Classical Greek to Early Christian, Byzantine and Ottoman, Turkey's almost 6,000 year old
+                        cultural mosaic has produced a wide variety of historic sites and attractions that have amazed
+                        visitors.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Places of Interest Section (Interactive) -->
+        <div style="background-color: #f1f5f9; padding: 5rem 0;">
+            <div class="container" style="max-width: 1300px; margin: 0 auto;">
+                <h2
+                    style="font-size: 2.5rem; color: #1e6091; font-weight: 800; margin-bottom: 3rem; text-align: center; font-family: 'Outfit', sans-serif;">
+                    Places of Interest</h2>
+
+                <!-- Interactive Tabs/Pills -->
+                <div
+                    style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 4rem; background: white; padding: 1rem; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                    <button class="poi-tab" onclick="openPoi('archaeological-museum')"
+                        style="padding: 0.8rem 1.5rem; border-radius: 30px; border: 1px solid #e2e8f0; background: transparent; cursor: pointer; font-weight: 600; color: #555; transition: all 0.3s;">Archaeological
+                        Museum</button>
+                    <button class="poi-tab" onclick="openPoi('beylerbeyi-palace')"
+                        style="padding: 0.8rem 1.5rem; border-radius: 30px; border: 1px solid #e2e8f0; background: transparent; cursor: pointer; font-weight: 600; color: #555; transition: all 0.3s;">Beylerbeyi
+                        Palace</button>
+                    <button class="poi-tab" onclick="openPoi('dolmabahce-palace')"
+                        style="padding: 0.8rem 1.5rem; border-radius: 30px; border: 1px solid #e2e8f0; background: transparent; cursor: pointer; font-weight: 600; color: #555; transition: all 0.3s;">Dolmabahçe
+                        Palace</button>
+                    <button class="poi-tab active" onclick="openPoi('the-bosphorus')"
+                        style="padding: 0.8rem 1.5rem; border-radius: 30px; border: none; background: #e60023; cursor: pointer; font-weight: 600; color: white; transition: all 0.3s;">The
+                        Bosphorus</button>
+                    <button class="poi-tab" onclick="openPoi('the-grand-bazaar')"
+                        style="padding: 0.8rem 1.5rem; border-radius: 30px; border: 1px solid #e2e8f0; background: transparent; cursor: pointer; font-weight: 600; color: #555; transition: all 0.3s;">The
+                        Grand Bazaar</button>
+                    <button class="poi-tab" onclick="openPoi('topkapi-palace')"
+                        style="padding: 0.8rem 1.5rem; border-radius: 30px; border: 1px solid #e2e8f0; background: transparent; cursor: pointer; font-weight: 600; color: #555; transition: all 0.3s;">Topkapi
+                        Palace</button>
+                </div>
+
+                <!-- Content Area for The Bosphorus (Default Active) -->
+                <div id="the-bosphorus" class="poi-content" style="display: block;">
+                    <div
+                        style="background: transparent; padding: 2rem 0; display: grid; grid-template-columns: 400px 1fr 100px; gap: 3rem; align-items: start;">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=800&auto=format&fit=crop"
+                                style="width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);">
+                            <div style="display: flex; gap: 1rem; margin-top: -20px; margin-left: 20px;">
+                                <button onclick="prevPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-left"></i></button>
+                                <button onclick="nextPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3
+                                style="font-size: 2rem; font-weight: 800; color: #222; margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">
+                                The Istanbul Bosphorus Cruise</h3>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 1rem;">
+                                offers a captivating journey along the shimmering waters of the Bosphorus Strait,
+                                showcasing the stunning beauty and rich history of this enchanting city while serving as
+                                the dividing line between the continents of Europe and Asia. Passengers aboard the
+                                cruise are treated to panoramic views of iconic landmarks such as the majestic Bosphorus
+                                Bridge, the historic Topkapi Palace, and the magnificent Dolmabahçe Palace, while also
+                                witnessing the seamless blend of ancient and modern architecture lining the shores.
+                            </p>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8;">
+                                As the boat glides past charming waterfront neighborhoods and verdant hillsides,
+                                visitors are immersed in the vibrant atmosphere and cultural tapestry that define
+                                Istanbul, making the Bosphorus Cruise an essential experience for anyone seeking to
+                                explore the city's timeless charm and the geographical boundary between two continents.
+                            </p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                            <span style="font-weight: 700; color: #222;">Close</span>
+                            <button
+                                style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"><i
+                                    class="fas fa-arrow-up"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Area for Archaeological Museum (Hidden by default) -->
+                <div id="archaeological-museum" class="poi-content" style="display: none;">
+                    <div
+                        style="background: transparent; padding: 2rem 0; display: grid; grid-template-columns: 400px 1fr 100px; gap: 3rem; align-items: start;">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1544605481-80a5dcab40f5?q=80&w=800&auto=format&fit=crop"
+                                style="width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);"
+                                alt="Archaeological Museum">
+                            <div style="display: flex; gap: 1rem; margin-top: -20px; margin-left: 20px;">
+                                <button onclick="prevPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-left"></i></button>
+                                <button onclick="nextPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3
+                                style="font-size: 2rem; font-weight: 800; color: #1e6091; margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">
+                                Archaeological Museum</h3>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 1rem;">
+                                Home to one of the richest collections of Classical artifacts in the world, the
+                                Archaeological Museum in Istanbul is well worth a visit, and also contains important
+                                treasures from pre-Classical times. The museum houses 20 separate galleries, so plan on
+                                taking some time to view the pieces of history on display here, spanning over 5,000
+                                years.
+                            </p>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8;">
+                                Especially worth examining are the sarcophagi, with friezes depicting Alexander the
+                                Great, an inspiring gallery on "Istanbul Through the Ages," and the Treaty of Kadesh-
+                                the original tablet containing the words of the world's oldest surviving peace treaty,
+                                signed in 1269 BC by the Egyptians and Hittites, with clauses for a cessation of
+                                hostilities, and for the return of political refugees.
+                            </p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                            <span style="font-weight: 700; color: #222;">Close</span>
+                            <button onclick="closePoi()"
+                                style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"><i
+                                    class="fas fa-arrow-up"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Area for Beylerbeyi Palace -->
+                <div id="beylerbeyi-palace" class="poi-content" style="display: none;">
+                    <div
+                        style="background: transparent; padding: 2rem 0; display: grid; grid-template-columns: 400px 1fr 100px; gap: 3rem; align-items: start;">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1589561454226-796a8aa89b05?q=80&w=800&auto=format&fit=crop"
+                                style="width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);"
+                                alt="Beylerbeyi Palace">
+                            <div style="display: flex; gap: 1rem; margin-top: -20px; margin-left: 20px;">
+                                <button onclick="prevPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-left"></i></button>
+                                <button onclick="nextPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3
+                                style="font-size: 2rem; font-weight: 800; color: #1e6091; margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">
+                                Beylerbeyi Palace</h3>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 1rem;">
+                                Built between 1861 and 1865 on the Asian side of the Bosphorus under the orders of
+                                Sultan Abdülaziz, Beylerbeyi Palace served as a summer residence for the Ottoman sultans
+                                and a guesthouse for visiting foreign dignitaries. The palace was designed in
+                                neo-baroque style and features 6 reception halls and 24 rooms.
+                            </p>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8;">
+                                The palace's lower floor houses the harem section, while the upper floor was reserved
+                                for the sultan and guests. Its magnificent terraced gardens overlooking the Bosphorus,
+                                its marble pools, and exquisite furnishings make it a remarkable example of 19th-century
+                                Ottoman architecture.
+                            </p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                            <span style="font-weight: 700; color: #222;">Close</span>
+                            <button onclick="closePoi()"
+                                style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"><i
+                                    class="fas fa-arrow-up"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Area for Dolmabahce Palace -->
+                <div id="dolmabahce-palace" class="poi-content" style="display: none;">
+                    <div
+                        style="background: transparent; padding: 2rem 0; display: grid; grid-template-columns: 400px 1fr 100px; gap: 3rem; align-items: start;">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1604778202474-f1ac0793dab4?q=80&w=800&auto=format&fit=crop"
+                                style="width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);"
+                                alt="Dolmabahce Palace">
+                            <div style="display: flex; gap: 1rem; margin-top: -20px; margin-left: 20px;">
+                                <button onclick="prevPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-left"></i></button>
+                                <button onclick="nextPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3
+                                style="font-size: 2rem; font-weight: 800; color: #1e6091; margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">
+                                Dolmabahçe Palace</h3>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 1rem;">
+                                Completed in 1856, Dolmabahçe Palace served as the main administrative center of the
+                                Ottoman Empire for a period. The palace, situated on the European shore of the
+                                Bosphorus, is renowned for its blend of Neo-baroque, Neoclassical and Rococo
+                                architectural styles, featuring 285 rooms and 46 halls.
+                            </p>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8;">
+                                The palace is home to the world's largest Bohemian crystal chandelier, a gift from Queen
+                                Victoria, weighing 4.5 tons and featuring 750 lamps. Mustafa Kemal Atatürk — the founder
+                                of modern Turkey — spent his last days here and passed away on November 10, 1938.
+                            </p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                            <span style="font-weight: 700; color: #222;">Close</span>
+                            <button onclick="closePoi()"
+                                style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"><i
+                                    class="fas fa-arrow-up"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Area for The Grand Bazaar -->
+                <div id="the-grand-bazaar" class="poi-content" style="display: none;">
+                    <div
+                        style="background: transparent; padding: 2rem 0; display: grid; grid-template-columns: 400px 1fr 100px; gap: 3rem; align-items: start;">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1601597111158-55e3c82abd3c?q=80&w=800&auto=format&fit=crop"
+                                style="width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);"
+                                alt="The Grand Bazaar">
+                            <div style="display: flex; gap: 1rem; margin-top: -20px; margin-left: 20px;">
+                                <button onclick="prevPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-left"></i></button>
+                                <button onclick="nextPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3
+                                style="font-size: 2rem; font-weight: 800; color: #1e6091; margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">
+                                The Grand Bazaar</h3>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 1rem;">
+                                One of the largest and oldest covered markets in the world, the Grand Bazaar
+                                (Kapalıçarşı) has been the commercial heart of Istanbul since the 15th century. With
+                                over 4,000 shops spread across 61 covered streets, it attracts up to 400,000 visitors
+                                daily and offers everything from jewelry and pottery to spices and textiles.
+                            </p>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8;">
+                                Construction of the bazaar began in 1455 under Sultan Mehmed II. Over the centuries it
+                                survived fires and earthquakes, each time being rebuilt and expanded. Today it remains a
+                                vibrant hub of culture and commerce where ancient trading traditions live on alongside
+                                modern retail.
+                            </p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                            <span style="font-weight: 700; color: #222;">Close</span>
+                            <button onclick="closePoi()"
+                                style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"><i
+                                    class="fas fa-arrow-up"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Area for Topkapi Palace -->
+                <div id="topkapi-palace" class="poi-content" style="display: none;">
+                    <div
+                        style="background: transparent; padding: 2rem 0; display: grid; grid-template-columns: 400px 1fr 100px; gap: 3rem; align-items: start;">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1527938942085-4d7c9cde4d2c?q=80&w=800&auto=format&fit=crop"
+                                style="width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);"
+                                alt="Topkapi Palace">
+                            <div style="display: flex; gap: 1rem; margin-top: -20px; margin-left: 20px;">
+                                <button onclick="prevPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-left"></i></button>
+                                <button onclick="nextPoi()"
+                                    style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"><i
+                                        class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3
+                                style="font-size: 2rem; font-weight: 800; color: #1e6091; margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">
+                                Topkapı Palace</h3>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8; margin-bottom: 1rem;">
+                                For nearly 400 years, Topkapı Palace served as the administrative center of the Ottoman
+                                Empire and was home to its sultans. Built on a promontory overlooking the Golden Horn,
+                                the Bosphorus, and the Sea of Marmara, the palace complex covers an area of 700,000 m²
+                                and is surrounded by walls nearly 5 km long.
+                            </p>
+                            <p style="font-size: 1.1rem; color: #666; line-height: 1.8;">
+                                Today operating as a museum, Topkapı houses priceless imperial treasures including the
+                                Spoonmaker's Diamond, sacred relics of Prophet Muhammad, and the famed Topkapı Dagger.
+                                The palace's magnificent courtyards, kitchens, treasury, and harem sections offer an
+                                unparalleled window into Ottoman court life.
+                            </p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                            <span style="font-weight: 700; color: #222;">Close</span>
+                            <button onclick="closePoi()"
+                                style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #eee; background: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"><i
+                                    class="fas fa-arrow-up"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2025 All Rights Reserved
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Cumhuriyet Cad. Elmadağ Han No: 32<br>K: 7 Şişli – Istanbul
+                        34367</p>
+                </div>
+
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 241 2700</p>
+                    <p style="color: var(--text-grey);">info@turaturizm.com</p>
+                </div>
+
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        const poiList = [
+            'archaeological-museum',
+            'beylerbeyi-palace',
+            'dolmabahce-palace',
+            'the-bosphorus',
+            'the-grand-bazaar',
+            'topkapi-palace'
+        ];
+
+        function openPoi(poiId) {
+            // Hide all contents
+            document.querySelectorAll('.poi-content').forEach(el => {
+                el.style.display = 'none';
+            });
+
+            // Reset all tabs to inactive state
+            document.querySelectorAll('.poi-tab').forEach(tab => {
+                tab.classList.remove('active');
+                tab.style.border = '1px solid #e2e8f0';
+                tab.style.background = 'transparent';
+                tab.style.color = '#555';
+            });
+
+            // Show selected content
+            const targetContent = document.getElementById(poiId);
+            if (targetContent) {
+                targetContent.style.display = 'block';
+            }
+
+            // Set clicked tab to active state
+            const activeTab = document.querySelector(`.poi-tab[onclick*="${poiId}"]`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+                activeTab.style.border = 'none';
+                activeTab.style.background = '#e60023';
+                activeTab.style.color = 'white';
+            }
+        }
+
+        function closePoi() {
+            // Fallback to the first/main item when closing, or just hide
+            openPoi('the-bosphorus');
+            window.scrollTo({
+                top: document.querySelector('.poi-tab').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        function prevPoi() {
+            const currentTab = document.querySelector('.poi-tab.active');
+            if (!currentTab) return;
+            const onclickAttr = currentTab.getAttribute('onclick');
+            const match = onclickAttr.match(/'([^']+)'/);
+            if (match) {
+                let index = poiList.indexOf(match[1]);
+                if (index > 0) {
+                    openPoi(poiList[index - 1]);
+                } else {
+                    openPoi(poiList[poiList.length - 1]);
+                }
+            }
+        }
+
+        function nextPoi() {
+            const currentTab = document.querySelector('.poi-tab.active');
+            if (!currentTab) return;
+            const onclickAttr = currentTab.getAttribute('onclick');
+            const match = onclickAttr.match(/'([^']+)'/);
+            if (match) {
+                let index = poiList.indexOf(match[1]);
+                if (index < poiList.length - 1) {
+                    openPoi(poiList[index + 1]);
+                } else {
+                    openPoi(poiList[0]);
+                }
+            }
+        }
+
+        function toggleAcc(el) {
+            el.classList.toggle('open');
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('side-menu');
+            const overlay = document.getElementById('menu-overlay');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

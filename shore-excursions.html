@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shore Excursions - ITS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gh-list-item {
+            font-size: 1.6rem;
+            color: #555;
+            margin-bottom: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .gh-list-item:hover {
+            color: var(--primary-color);
+            cursor: pointer;
+            transform: translateX(10px);
+        }
+
+        .gh-see-all {
+            font-size: 1.2rem;
+            color: #888;
+            font-weight: 500;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .gh-see-all:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 900px) {
+            .gh-layout {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem !important;
+            }
+
+            .gh-image-box {
+                margin-bottom: 2rem;
+            }
+
+            .gh-list-item {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: #f7f9fa; overflow-x: hidden;">
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+
+        <div class="modal-form-grid">
+            <div class="form-group">
+                <label>Name Surname</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>E-Mail</label>
+                <input type="email">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel">
+            </div>
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Messages</label>
+                <textarea rows="2"></textarea>
+            </div>
+        </div>
+
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn">
+                <i class="fas fa-dharmachakra"></i> Submit
+            </button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link active-pill">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="shipping-services.html" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- 1. Navbar with Centered Red Logo Box -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left: Hamburger (Dark color for light background) -->
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                </div>
+            </div>
+
+            <!-- Center: Red Logo Box -->
+            <a href="index.html" class="logo-box-center">
+                <span class="logo-text">ITS</span>
+            </a>
+
+            <!-- Right: Social Icons -->
+            <div class="nav-right social-links">
+                <a href="#" style="color: #333;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        .dm-layout-wrapper {
+            background-color: #f7f9fa;
+            /* Consistent light background */
+        }
+
+        /* The Extraordinary Hero area specific to the page */
+        .dm-hero {
+            background: linear-gradient(135deg, rgba(11, 44, 74, 0.92) 0%, rgba(11, 44, 74, 0.65) 100%), url('https://images.unsplash.com/photo-1599640845513-262d5d39580b?q=80&w=2070&auto=format&fit=crop') center center/cover;
+            padding: 12rem 0 5rem 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dm-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, #f7f9fa, transparent);
+        }
+
+        .dm-hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 1rem;
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .dm-hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--tura-red);
+            border-radius: 2px;
+        }
+
+        .dm-hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+
+        /* Container for the 2-column split */
+        .dm-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            transform: translateY(0);
+            position: relative;
+            z-index: 10;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Premium Sidebar Styling */
+        .dm-sidebar {
+            background-color: #f8fafc;
+            /* Very subtle grey/blue */
+            padding: 3rem 0;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .dm-sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .dm-sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            color: #475569;
+            font-weight: 700;
+            font-size: 1.15rem;
+            text-decoration: none;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .dm-sidebar-link i {
+            margin-right: 1rem;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            transition: all 0.4s ease;
+        }
+
+        .dm-sidebar-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--tura-red);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: center;
+        }
+
+        .dm-sidebar-link:hover,
+        .dm-sidebar-link.active-sidebar {
+            color: var(--primary-color);
+            background-color: white;
+            padding-left: 3rem;
+        }
+
+        .dm-sidebar-link:hover::before,
+        .dm-sidebar-link.active-sidebar::before {
+            transform: scaleY(1);
+        }
+
+        .dm-sidebar-link:hover i,
+        .dm-sidebar-link.active-sidebar i {
+            color: var(--tura-red);
+            transform: translateX(5px);
+        }
+
+        /* The Premium Content Area */
+        .dm-content {
+            padding: 5rem 6rem;
+            background: white;
+            position: relative;
+        }
+
+
+
+        .editorial-text {
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #334155;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Accordion sidebar styles */
+        .dm-sidebar-accordion .dm-sidebar-link {
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .dm-sidebar-accordion .dm-sidebar-link .acc-icon {
+            margin-right: 0;
+            margin-left: auto;
+            transition: transform 0.3s ease;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        .dm-sidebar-accordion.open .dm-sidebar-link .acc-icon {
+            transform: rotate(180deg);
+            color: var(--tura-red);
+        }
+
+        .dm-sub-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            background: #eef2f7;
+        }
+
+        .dm-sidebar-accordion.open .dm-sub-nav {
+            max-height: 200px;
+        }
+
+        .dm-sub-nav li a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.8rem 2.5rem 0.8rem 3.5rem;
+            font-size: 1rem;
+            color: #64748b;
+            text-decoration: none;
+            border-bottom: 1px solid #e2e8f0;
+            transition: color 0.3s ease, background 0.3s ease;
+        }
+
+        .dm-sub-nav li a:hover {
+            color: var(--primary-color);
+            background: white;
+        }
+
+        .dm-sub-nav li a i {
+            font-size: 0.5rem;
+            color: var(--primary-color);
+        }
+
+
+        @media (max-width: 1024px) {
+            .dm-grid {
+                grid-template-columns: 1fr;
+                transform: translateY(0);
+                border-radius: 0;
+            }
+
+            .dm-sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                display: flex;
+                overflow-x: auto;
+                padding: 1rem 0;
+            }
+
+            .dm-sidebar-nav {
+                display: flex;
+                white-space: nowrap;
+            }
+
+            .dm-sidebar-link {
+                border-bottom: none;
+                border-right: 1px solid #f1f5f9;
+                padding: 1rem 1.5rem;
+            }
+
+            .dm-sidebar-link::before {
+                top: auto;
+                bottom: 0;
+                width: 100%;
+                height: 3px;
+                transform: scaleX(0);
+            }
+
+            .dm-sidebar-link:hover::before,
+            .dm-sidebar-link.active-sidebar::before {
+                transform: scaleX(1);
+            }
+
+            .dm-sidebar-link:hover,
+            .dm-sidebar-link.active-sidebar {
+                padding-left: 1.5rem;
+            }
+
+            .dm-hero {
+                padding: 10rem 0 4rem 0;
+            }
+
+            .dm-hero-title {
+                font-size: 3rem;
+            }
+
+            .dm-content {
+                padding: 3rem 2rem;
+            }
+        }
+    </style>
+
+    <!-- Page Map Header -->
+    <header style="width: 100%; background-color: #f7f9fa; border-bottom: 1px solid #e2e8f0;">
+        <img src="img/turkey-ports-shore-excursions.jpg" alt="Map of Turkey Ports"
+            style="width: 100%; max-height: 400px; object-fit: cover; display: block;">
+    </header>
+
+    <!-- Content Area -->
+    <div class="dm-layout-wrapper" style="padding-top: 2rem;">
+        <div class="dm-grid fade-in-up" style="transition-delay: 0.1s;">
+
+            <!-- Left Sidebar -->
+            <aside class="dm-sidebar">
+                <ul class="dm-sidebar-nav">
+                    <li><a href="shore-excursions.html" class="dm-sidebar-link active-sidebar"><i
+                                class="fas fa-ship"></i> Shore
+                            Excursions</a></li>
+                    <li><a href="overland-tours.html" class="dm-sidebar-link"><i class="fas fa-route"></i> Overland
+                            Tours</a></li>
+                    <li class="dm-sidebar-accordion">
+                        <a href="land-programs.html" class="dm-sidebar-link">
+                            <i class="fas fa-mountain" style="margin-right:1rem;"></i> Land Programs
+                            <i class="fas fa-chevron-down acc-icon"
+                                onclick="event.preventDefault(); event.stopPropagation(); this.closest('.dm-sidebar-accordion').classList.toggle('open');"></i>
+                        </a>
+                        <ul class="dm-sub-nav">
+                            <li><a href="cappadocia.html"><i class="fas fa-square"></i> Cappadocia</a></li>
+                        </ul>
+                    </li>
+                    <li class="dm-sidebar-accordion">
+                        <a href="gh-meet-greet-services.html" class="dm-sidebar-link" style="position:relative;">
+                            <i class="fas fa-handshake" style="margin-right:1rem;"></i> Meet & Greet Services
+                            <i class="fas fa-chevron-down acc-icon"
+                                onclick="event.preventDefault(); event.stopPropagation(); this.closest('.dm-sidebar-accordion').classList.toggle('open');"></i>
+                        </a>
+                        <ul class="dm-sub-nav">
+                            <li><a href="pierside-check-in-desks.html"><i class="far fa-square"
+                                        style="color: #10b981; font-weight: bold;"></i> Pierside check-in desks</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="gh-hotel-accommodations.html" class="dm-sidebar-link"><i class="fas fa-hotel"></i>
+                            Hotel Accommodations</a>
+                    </li>
+                    <li class="dm-sidebar-accordion" onclick="toggleAcc(this)">
+                        <a href="gh-pre-post-programs.html" class="dm-sidebar-link">
+                            <i class="fas fa-calendar-check" style="margin-right:1rem;"></i> Pre & Post Programs
+                            <i class="fas fa-chevron-down acc-icon"
+                                onclick="event.preventDefault(); event.stopPropagation(); this.closest('.dm-sidebar-accordion').classList.toggle('open');"></i>
+                        </a>
+                        <ul class="dm-sub-nav">
+                            <li><a href="gh-hospitality-desks.html"><i class="fas fa-square"></i> Hospitality Desks</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Right Content -->
+            <main class="dm-content">
+                <h2
+                    style="font-size: 1.8rem; font-weight: 700; color: #333; margin-bottom: 2rem; font-family: 'Outfit', sans-serif;">
+                    Experience more than just a port call...
+                </h2>
+
+                <p class="editorial-text">
+                    Whether you're a first-time visitor to Turkey or love it so much you come back again and again, ITS
+                    has a Shore Excursion that's just right for you. For the first-time visitor we have <strong>Must See
+                        Tours</strong> that will show you the most important sights and monuments in your port of call
+                    and give you an introduction to Turkish culture. For visitors who want a more in-depth experience,
+                    ITS has <strong>Exclusive Tours</strong> that let you zoom in and focus on one experience or aspect
+                    of Turkish culture, whether that be handicrafts, cuisine, wine-making, or just every day life. To
+                    find out more, click on Shorex Alternatives under Ports section.
+                </p>
+
+                <p class="editorial-text" style="margin-bottom: 3rem;">
+                    When you've come to Turkey there are some sights you simply should not go back home without having
+                    seen. That's why ITS has created <strong>Must-see Tours</strong>. These fun, fast-paced extension
+                    tours take you to <strong>the best that Turkey has to offer</strong>, historic monuments from the
+                    Roman, Byzantine and Ottoman empires, Hellenistic cities, early Christian cave cities and more. Join
+                    us for a Must-see Tour -we guarantee you'll return with an impressive photo-album and even better
+                    memories...
+                </p>
+            </main>
+        </div>
+    </div>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2025 All Rights Reserved
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Cumhuriyet Cad. Elmadağ Han No: 32<br>K: 7 Şişli – Istanbul
+                        34367</p>
+                </div>
+
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 241 2700</p>
+                    <p style="color: var(--text-grey);">info@turaturizm.com</p>
+                </div>
+
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleAcc(el) {
+            el.classList.toggle('open');
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('side-menu');
+            const overlay = document.getElementById('menu-overlay');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

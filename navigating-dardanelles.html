@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Operations | ITS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: #f7f9fa; overflow-x: hidden;">
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+        <div class="modal-form-grid">
+            <div class="form-group"><label>Name Surname</label><input type="text"></div>
+            <div class="form-group"><label>E-Mail</label><input type="email"></div>
+            <div class="form-group"><label>Phone</label><input type="tel"></div>
+            <div class="form-group"><label>Company Name</label><input type="text"></div>
+            <div class="form-group" style="grid-column: span 2;"><label>Messages</label><textarea rows="2"></textarea>
+            </div>
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn"><i class="fas fa-dharmachakra"></i> Submit</button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="shipping-services.html" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- 1. Navbar with Centered Logo -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                </div>
+            </div>
+            <a href="index.html" class="logo-box-center"><span class="logo-text">ITS</span></a>
+            <div class="nav-right social-links">
+                <a href="#" style="color: #333;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        .shipping-layout-wrapper {
+            background-color: #f7f9fa;
+        }
+
+        /* The Header Hero area specific to the page */
+        .shipping-hero {
+            background: linear-gradient(to right, #0B2C4A, rgba(11, 44, 74, 0.8)), url('https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=2071&auto=format&fit=crop') center/cover;
+            padding: 10rem 0 6rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        /* Container for the 2-column split */
+        .shipping-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+            /* Sits slightly over the hero section */
+            transform: translateY(-50px);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Sidebar Styling */
+        .shipping-sidebar {
+            background-color: #f0f4f8;
+            /* Soft pale blue */
+            padding: 2rem 0;
+            border-right: 1px solid #e1e8ed;
+        }
+
+        .shipping-sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .shipping-sidebar-link {
+            display: block;
+            padding: 1rem 2rem;
+            color: #333;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-bottom: 1px dotted #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .shipping-sidebar-link:hover,
+        .shipping-sidebar-link.active-sidebar {
+            color: var(--tura-red);
+            background-color: rgba(0, 0, 0, 0.02);
+            padding-left: 2.5rem;
+        }
+
+        /* The Content Area */
+        .shipping-content {
+            padding: 4rem;
+            background: white;
+        }
+
+        .shipping-content h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .shipping-content p,
+        .shipping-content li {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .shipping-content ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .shipping-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        @media (max-width: 900px) {
+            .shipping-grid {
+                grid-template-columns: 1fr;
+                transform: translateY(0);
+                margin: 2rem;
+            }
+
+            .shipping-sidebar {
+                border-right: none;
+                border-bottom: 2px solid #e1e8ed;
+            }
+
+            .shipping-hero {
+                padding: 8rem 0 4rem 0;
+            }
+
+            .shipping-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+
+    <!-- Page Hero Banner -->
+    <header class="shipping-hero">
+        <div class="container fade-in-up">
+            <h1
+                style="font-size: 4rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">
+                Navigating <span style="font-style: italic; font-weight: 300;">Dardanelles & Bosphorus</span>
+            </h1>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="shipping-layout-wrapper">
+        <div class="shipping-grid fade-in-up" style="transition-delay: 0.1s;">
+
+            <!-- Left Sidebar -->
+            <aside class="shipping-sidebar">
+                <ul class="shipping-sidebar-nav">
+                    <li><a href="ports.html" class="shipping-sidebar-link">Ports</a></li>
+                    <li><a href="general-regulations.html" class="shipping-sidebar-link">General Regulations</a></li>
+                    <li><a href="navigating-dardanelles.html" class="shipping-sidebar-link active-sidebar">Navigating in
+                            the Dardanelles & Bosphorus</a></li>
+                    <li><a href="emergency-numbers.html" class="shipping-sidebar-link"
+                            style="border-bottom: none;">Emergency Numbers</a></li>
+                </ul>
+            </aside>
+
+            <!-- Right Content -->
+            <main class="shipping-content">
+                <ul>
+                    <li>As per Maritime traffic regulations in the Turkish Straits masters should send a Sailing plan 1
+                        (SP 1) to I.T.S. head office in Istanbul, fax no: 90 212 275 18 65 – 66, 48 hours prior to
+                        arrival to Mehmetcik if proceeding from Aegean Sea, or Gallipoli if proceeding from Marmara Sea.
+                        Sample is enclosed.</li>
+                    <li>Masters should inform the name, flag, call sign, report position, approprite time of arrival to
+                        the entrance of the strait, whether they request pilot, whether the vessel has navigating
+                        difficulty and other related information, through VHF, 2 hrs before arriving at the entrance of
+                        the strait, or when at a distance of 20nm. From the entrance of the strait, whichever comes
+                        first. Likewise, vessels departing from the harbours of Istanbul and Canakkale shall submit
+                        sailing plan to the traffic control center / stations 2 hrs. before departure in written format
+                        or by means of VHF.</li>
+                    <li>While navigating through the Turkish straits, within the traffic separation lanes, those vessels
+                        which have to leave the traffic separation scheme to berth, moor to a buoy, drop anchor, turn
+                        back or due to breakdowns, emergency and similar exceptional circumstances shall inform the
+                        traffic control station.</li>
+                    <li>The speed of vessels passing through the straits of Istanbul and Canakkale is 10 knots.</li>
+                    <li>Vessels navigating in the straits of Istanbul and Canakkale shall not overtake vessels
+                        proceeding a head of them unless necessary. Vessels passing through the straits of Istanbul and
+                        Canakkale in same direction shall maintain a distance of at least 8 cables (1600 yards) between
+                        each other. Traffic control center may implement a wider distance according to the type of
+                        vessel.</li>
+                    <li>Vessels that sail through the state of Istanbul in compliance with the traffic separation
+                        scheme, shall pay attention to the warning lights of the bridges regarding sailing safety
+                        vessels whose air draft is 58 m. and more may not pass through the straits of Istanbul.</li>
+                    <li>If any visitor will board the ship I.T.S. head office should be notified one day before ship's
+                        arrival. A copy of identity of visitors is required in order to obtain permission from the
+                        authorities.</li>
+                    <li>For ships passing in transit through the Dardanelles and the Bosphorus without calling at a port
+                        within the Marmara Sea, pilotage is not compulsory. However, for transit passage pilot is highly
+                        recommended. For ships proceeding to a port within the Marmara Sea or coming there through the
+                        Dardanelles / Bosphorus, pilotage is compulsory.</li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2026 All Rights Reserved
+                    </p>
+                </div>
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Buyukdere Caddesi, Kaya Aldogan Sokak No: 12/1 80300
+                        Zincirlikuyu – Istanbul</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 275 18 70</p>
+                    <p style="color: var(--text-grey);">dailycitytours@itstourism.com</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

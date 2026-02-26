@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | ITS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: #f7f9fa; overflow-x: hidden;">
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+        <div class="modal-form-grid">
+            <div class="form-group"><label>Name Surname</label><input type="text"></div>
+            <div class="form-group"><label>E-Mail</label><input type="email"></div>
+            <div class="form-group"><label>Phone</label><input type="tel"></div>
+            <div class="form-group"><label>Company Name</label><input type="text"></div>
+            <div class="form-group" style="grid-column: span 2;"><label>Messages</label><textarea rows="2"></textarea>
+            </div>
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn"><i class="fas fa-dharmachakra"></i> Submit</button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="shipping-services.html" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- 1. Navbar with Centered Logo -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                </div>
+            </div>
+            <a href="index.html" class="logo-box-center"><span class="logo-text">ITS</span></a>
+            <div class="nav-right social-links">
+                <a href="#" style="color: #333;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="section" style="padding-top: 12rem; padding-bottom: 4rem; text-align: center;">
+        <div class="container fade-in-up">
+            <h1 style="font-size: 4rem; color: var(--primary-color);">Our Destinations</h1>
+            <p style="font-size: 1.5rem; color: var(--text-grey);">From the ancient streets of Ephesus to the vibrant
+                Bosphorus.</p>
+        </div>
+    </header>
+
+    <!-- Destinations Grid -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem;">
+
+                <!-- Destination 1 -->
+                <div class="fade-in-up"
+                    style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease;"
+                    onmouseover="this.style.transform='translateY(-10px)'"
+                    onmouseout="this.style.transform='translateY(0)'">
+                    <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=2071&auto=format&fit=crop"
+                        style="width: 100%; height: 250px; object-fit: cover;" alt="Istanbul">
+                    <div style="padding: 2rem;">
+                        <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 0.5rem;">Istanbul</h3>
+                        <p style="color: #666; font-size: 1rem;">A bridge between worlds. Where two continents meet.</p>
+                    </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div class="fade-in-up"
+                    style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease; transition-delay: 0.1s;"
+                    onmouseover="this.style.transform='translateY(-10px)'"
+                    onmouseout="this.style.transform='translateY(0)'">
+                    <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?q=80&w=2070&auto=format&fit=crop"
+                        style="width: 100%; height: 250px; object-fit: cover;" alt="Ephesus">
+                    <div style="padding: 2rem;">
+                        <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 0.5rem;">Ephesus</h3>
+                        <p style="color: #666; font-size: 1rem;">Ancient history brought to life in stunning detail.</p>
+                    </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div class="fade-in-up"
+                    style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease; transition-delay: 0.2s;"
+                    onmouseover="this.style.transform='translateY(-10px)'"
+                    onmouseout="this.style.transform='translateY(0)'">
+                    <img src="https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?q=80&w=2070&auto=format&fit=crop"
+                        style="width: 100%; height: 250px; object-fit: cover;" alt="Cappadocia">
+                    <div style="padding: 2rem;">
+                        <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 0.5rem;">Cappadocia
+                        </h3>
+                        <p style="color: #666; font-size: 1rem;">Magical landscapes carved by nature and hot air
+                            balloons.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center" style="margin-top: 4rem;">
+                <button class="btn btn-red-pill" onclick="openContactModal()" style="border:none; cursor:pointer;">
+                    <i class="fas fa-dharmachakra"></i> Be Our Partner
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2026 All Rights Reserved
+                    </p>
+                </div>
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Buyukdere Caddesi, Kaya Aldogan Sokak No: 12/1 80300
+                        Zincirlikuyu – Istanbul</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 275 18 70</p>
+                    <p style="color: var(--text-grey);">dailycitytours@itstourism.com</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

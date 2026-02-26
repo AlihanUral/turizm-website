@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Operations | ITS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: #f7f9fa; overflow-x: hidden;">
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+        <div class="modal-form-grid">
+            <div class="form-group"><label>Name Surname</label><input type="text"></div>
+            <div class="form-group"><label>E-Mail</label><input type="email"></div>
+            <div class="form-group"><label>Phone</label><input type="tel"></div>
+            <div class="form-group"><label>Company Name</label><input type="text"></div>
+            <div class="form-group" style="grid-column: span 2;"><label>Messages</label><textarea rows="2"></textarea>
+            </div>
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn"><i class="fas fa-dharmachakra"></i> Submit</button>
+        </div>
+    </div>
+
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="shipping-services.html" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- 1. Navbar with Centered Logo -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                    <span style="background-color: #333;"></span>
+                </div>
+            </div>
+            <a href="index.html" class="logo-box-center"><span class="logo-text">ITS</span></a>
+            <div class="nav-right social-links">
+                <a href="#" style="color: #333;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: #333;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        .shipping-layout-wrapper {
+            background-color: #f7f9fa;
+        }
+
+        /* The Header Hero area specific to the page */
+        .shipping-hero {
+            background: linear-gradient(to right, #0B2C4A, rgba(11, 44, 74, 0.8)), url('https://images.unsplash.com/photo-1572099307374-90aeb35eb0da?q=80&w=2070&auto=format&fit=crop') center/cover;
+            padding: 10rem 0 6rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        /* Container for the 2-column split */
+        .shipping-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+            /* Sits slightly over the hero section */
+            transform: translateY(-50px);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Sidebar Styling */
+        .shipping-sidebar {
+            background-color: #f0f4f8;
+            /* Soft pale blue */
+            padding: 2rem 0;
+            border-right: 1px solid #e1e8ed;
+        }
+
+        .shipping-sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .shipping-sidebar-link {
+            display: block;
+            padding: 1rem 2rem;
+            color: #333;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-bottom: 1px dotted #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .shipping-sidebar-link:hover,
+        .shipping-sidebar-link.active-sidebar {
+            color: var(--tura-red);
+            background-color: rgba(0, 0, 0, 0.02);
+            padding-left: 2.5rem;
+        }
+
+        /* The Content Area */
+        .shipping-content {
+            padding: 4rem;
+            background: white;
+        }
+
+        .shipping-content h3 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Modern Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 3rem;
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.1rem;
+            color: #4a5568;
+            border: 1px solid #e1e8ed;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .modern-table th {
+            background-color: #f1f0e2;
+            /* Matching the light cream/beige header from screenshot */
+            color: #333;
+            font-weight: 700;
+            text-align: left;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #d1d5db;
+        }
+
+        .modern-table td {
+            padding: 0.8rem 1.5rem;
+            border-bottom: 1px solid #e1e8ed;
+            vertical-align: middle;
+        }
+
+        .modern-table tr:nth-child(even) td {
+            background-color: rgba(241, 240, 226, 0.3);
+            /* Subtle beige for alternating rows based on screenshot */
+        }
+
+        .modern-table tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .modern-table td:first-child {
+            width: 50%;
+            border-right: 1px solid #e1e8ed;
+            font-weight: 400;
+            color: #333;
+        }
+
+        @media (max-width: 900px) {
+            .shipping-grid {
+                grid-template-columns: 1fr;
+                transform: translateY(0);
+                margin: 2rem;
+            }
+
+            .shipping-sidebar {
+                border-right: none;
+                border-bottom: 2px solid #e1e8ed;
+            }
+
+            .shipping-hero {
+                padding: 8rem 0 4rem 0;
+            }
+
+            .shipping-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+
+    <!-- Page Hero Banner -->
+    <header class="shipping-hero">
+        <div class="container fade-in-up">
+            <h1
+                style="font-size: 4rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">
+                Emergency <span style="font-style: italic; font-weight: 300;">Numbers</span>
+            </h1>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="shipping-layout-wrapper">
+        <div class="shipping-grid fade-in-up" style="transition-delay: 0.1s;">
+
+            <!-- Left Sidebar -->
+            <aside class="shipping-sidebar">
+                <ul class="shipping-sidebar-nav">
+                    <li><a href="ports.html" class="shipping-sidebar-link">Ports</a></li>
+                    <li><a href="general-regulations.html" class="shipping-sidebar-link">General Regulations</a></li>
+                    <li><a href="navigating-dardanelles.html" class="shipping-sidebar-link">Navigating in the
+                            Dardanelles & Bosphorus</a></li>
+                    <li><a href="emergency-numbers.html" class="shipping-sidebar-link active-sidebar"
+                            style="border-bottom: none;">Emergency Numbers</a></li>
+                </ul>
+            </aside>
+
+            <!-- Right Content -->
+            <main class="shipping-content">
+
+                <div class="table-responsive">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th colspan="2">Emergency Numbers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ambulance</td>
+                                <td>112</td>
+                            </tr>
+                            <tr>
+                                <td>Police</td>
+                                <td>155</td>
+                            </tr>
+                            <tr>
+                                <td>Fire department</td>
+                                <td>110</td>
+                            </tr>
+                            <tr>
+                                <td>U.S. Consulate</td>
+                                <td>212 251 36 02 (Istanbul)</td>
+                            </tr>
+                            <tr>
+                                <td>U.S. Embassy</td>
+                                <td>312 455 55 55 (Ankara)</td>
+                            </tr>
+                            <tr>
+                                <td>British Consulate</td>
+                                <td>212 334 64 00 (Istanbul)</td>
+                            </tr>
+                            <tr>
+                                <td>British Embassy</td>
+                                <td>312 455 33 44 (Ankara)</td>
+                            </tr>
+                            <tr>
+                                <td>Australian Consulate</td>
+                                <td>212 446 11 80 (Istanbul)</td>
+                            </tr>
+                            <tr>
+                                <td>Australian Embassy</td>
+                                <td>312 446 11 80 (Ankara)</td>
+                            </tr>
+                            <tr>
+                                <td>South African Consulate</td>
+                                <td>212 446 40 56 (Istanbul)</td>
+                            </tr>
+                            <tr>
+                                <td>South African Embassy</td>
+                                <td>312 446 40 56 (Ankara)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th colspan="2">Harbour Master's Office</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Istanbul</td>
+                                <td>212 244 13 49</td>
+                            </tr>
+                            <tr>
+                                <td>Canakkale</td>
+                                <td>286 212 98 76</td>
+                            </tr>
+                            <tr>
+                                <td>Mudanya</td>
+                                <td>224 544 11 26</td>
+                            </tr>
+                            <tr>
+                                <td>Gemlik</td>
+                                <td>224 523 11 33</td>
+                            </tr>
+                            <tr>
+                                <td>Kusadasi</td>
+                                <td>256 614 10 25</td>
+                            </tr>
+                            <tr>
+                                <td>Izmir</td>
+                                <td>232 464 81 34</td>
+                            </tr>
+                            <tr>
+                                <td>Dikili</td>
+                                <td>252 671 99 90</td>
+                            </tr>
+                            <tr>
+                                <td>Bodrum</td>
+                                <td>252 316 25 31</td>
+                            </tr>
+                            <tr>
+                                <td>Marmaris</td>
+                                <td>252 412 10 13</td>
+                            </tr>
+                            <tr>
+                                <td>Fethiye</td>
+                                <td>252 614 11 87</td>
+                            </tr>
+                            <tr>
+                                <td>Kas</td>
+                                <td>Via port agent</td>
+                            </tr>
+                            <tr>
+                                <td>Antalya</td>
+                                <td>242 259 12 12</td>
+                            </tr>
+                            <tr>
+                                <td>Alanya</td>
+                                <td>Via port agent</td>
+                            </tr>
+                            <tr>
+                                <td>Mersin</td>
+                                <td>324 231 85 33</td>
+                            </tr>
+                            <tr>
+                                <td>Iskenderun</td>
+                                <td>326 616 11 92</td>
+                            </tr>
+                            <tr>
+                                <td>Trabzon</td>
+                                <td>Via port agent</td>
+                            </tr>
+                            <tr>
+                                <td>Samsun</td>
+                                <td>362 445 15 90</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- 8. Footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="text-red" style="font-size: 2.5rem; margin-bottom: 0;">ITS</h2>
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-top: 1rem;">© 2026 All Rights Reserved
+                    </p>
+                </div>
+                <div>
+                    <h4>Address</h4>
+                    <p style="color: var(--text-grey);">Buyukdere Caddesi, Kaya Aldogan Sokak No: 12/1 80300
+                        Zincirlikuyu – Istanbul</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p style="color: var(--text-grey);">+90 212 275 18 70</p>
+                    <p style="color: var(--text-grey);">dailycitytours@itstourism.com</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="margin-left: -1.5rem;">
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-grey);"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

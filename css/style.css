@@ -1,0 +1,195 @@
+/*
+* Tura Turizm - Modern Red/White Theme
+* Theme: Red (#E30613), White, Black
+* Typography: Outfit (Primary), Caveat (Handwritten)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Caveat:wght@400;700&display=swap');
+
+:root {
+    /* Brand Colors - Updated Palette */
+    --primary-color: #0B2C4A;
+    /* Deep Navy */
+    --secondary-color: #123E66;
+    /* Dark Blue */
+    --accent-color: #C9A227;
+    /* Gold */
+    --text-main: #2B2B2B;
+    /* Charcoal */
+    --text-grey: #666666;
+    --text-light: #888888;
+    --white: #ffffff;
+    --off-white: #f9f9f9;
+    --blue-gradient: linear-gradient(135deg, #0B2C4A 0%, #123E66 100%);
+    /* Navy Gradient */
+
+    /* Legacy Mapping (mapping old names to new palette for quick switch) */
+    --tura-red: var(--primary-color);
+    --tura-red-dark: var(--secondary-color);
+    --text-black: var(--text-main);
+
+    /* Spacing & Layout */
+    --section-padding: 5rem 1rem;
+    --container-width: 1300px;
+    --header-height: 80px;
+
+    /* UI Elements */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 30px;
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+    --shadow-hover: 0 25px 50px rgba(11, 44, 74, 0.15);
+    /* Navy tinted shadow */
+
+    /* Transitions */
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-black);
+    line-height: 1.6;
+    background-color: var(--white);
+    overflow-x: hidden;
+    font-size: 16px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Typography Utilities */
+.text-red {
+    color: var(--tura-red);
+}
+
+.text-white {
+    color: var(--white);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.font-handwriting {
+    font-family: 'Caveat', cursive;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: var(--transition);
+    cursor: pointer;
+    font-size: 0.95rem;
+    border: none;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--tura-red);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(227, 6, 19, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--tura-red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(227, 6, 19, 0.4);
+}
+
+.btn-pill-white {
+    background-color: var(--white);
+    color: var(--tura-red);
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-pill-white:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee;
+    background: var(--white);
+    color: var(--text-black);
+    transition: var(--transition);
+}
+
+.btn-circle:hover {
+    background: var(--tura-red);
+    color: var(--white);
+    border-color: var(--tura-red);
+    transform: rotate(45deg);
+}
+
+/* Sections */
+.section {
+    padding: var(--section-padding);
+    position: relative;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+/* Animations */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

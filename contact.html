@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ITS</title>
+    <!-- Modern Fonts matching the reference -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background: #fff;
+        }
+
+        /* Overriding global nav for this specific split layout page */
+        .navbar {
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .navbar .hamburger-icon span {
+            background-color: #333 !important;
+        }
+
+        .navbar .social-links a {
+            color: #333 !important;
+        }
+
+        /* No internal logo color override needed, inherits from components.css */
+    </style>
+</head>
+
+<body>
+
+    <!-- Red Fullscreen Contact Modal -->
+    <div id="contact-modal" class="modal-fullscreen">
+        <div class="modal-header">
+            <h2>Contact Form</h2>
+            <div class="modal-close" onclick="closeContactModal()">&times;</div>
+        </div>
+
+        <div class="modal-form-grid">
+            <div class="form-group">
+                <label>Name Surname</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>E-Mail</label>
+                <input type="email">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel">
+            </div>
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Messages</label>
+                <textarea rows="2"></textarea>
+            </div>
+        </div>
+
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="color: white; margin-bottom: 2rem;">By clicking "Submit" you agree to our <strong>Privacy
+                    Policy.</strong></p>
+            <button class="modal-submit-btn">
+                <i class="fas fa-dharmachakra"></i> Submit
+            </button>
+        </div>
+    </div>
+    <!-- Side Menu Overlay & Panel -->
+    <div class="side-menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu" class="side-menu">
+        <div class="menu-close" onclick="toggleMenu()">
+            <svg viewBox="0 0 60 25" width="60" height="25" stroke-width="0.75">
+                <line x1="0" y1="0" x2="60" y2="25" />
+                <line x1="0" y1="25" x2="60" y2="0" />
+            </svg>
+        </div>
+        <div class="menu-content" style="position: relative;">
+            <i class="far fa-map floating-map-icon"></i>
+            <a href="ground-handling.html" class="menu-link">Ground Handling Services</a>
+            <a href="destination-management.html" class="menu-link">Destination Management Services</a>
+            <a href="shipping-services.html" class="menu-link">Shipping Services</a>
+            <hr class="menu-divider">
+            <a href="about.html" class="menu-link">About Us</a>
+            <a href="info-key.html" class="menu-link">Info Key</a>
+            <a href="visa-requirements.html" class="menu-link">Visa Requirements</a>
+            <a href="contact.html" class="menu-link active-pill">Contact Us</a>
+        </div>
+    </div>
+
+
+    <!-- 1. Navbar with Centered Red Logo Box -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left: Hamburger -->
+            <div class="nav-left">
+                <div class="hamburger-icon" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Center: Red Logo Box -->
+            <a href="index.html" class="logo-box-center">
+                <span class="logo-text">ITS</span>
+            </a>
+
+            <!-- Right: Social Icons -->
+            <div class="nav-right social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3-Column Layout -->
+    <main class="contact-split-layout">
+
+        <!-- Left Sidebar -->
+        <aside class="contact-sidebar">
+            <div>
+                <h1>Contact</h1>
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <button class="btn-red-pill" onclick="openContactModal()" style="border: none; cursor: pointer;">
+                    <i class="fas fa-dharmachakra"></i> Be Our Partner
+                </button>
+                <div style="margin-top: 2rem; font-size: 0.8rem; color: #999;">
+                    <strong>ITS</strong> Copyright &copy; 2026<br>All Rights Reserved
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Content -->
+        <section class="contact-center fade-in-up">
+            <!-- Curved Banner Image overlay trick -->
+            <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070&auto=format&fit=crop"
+                alt="Istanbul" class="contact-banner-img">
+
+            <div class="contact-details-grid">
+                <!-- Customer Service -->
+                <div class="contact-item">
+                    <i class="fas fa-headset"></i>
+                    <span class="contact-item-title">Customer Service</span>
+                    <span class="contact-item-value">+90 212 275 18 70</span>
+                </div>
+
+                <!-- Address -->
+                <div class="contact-item">
+                    <i class="far fa-map"></i>
+                    <span class="contact-item-title">Address</span>
+                    <span class="contact-item-value">Buyukdere Caddesi, Kaya Aldogan Sokak No: 12/1 80300 Zincirlikuyu –
+                        Istanbul</span>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-item">
+                    <i class="fas fa-at"></i>
+                    <span class="contact-item-title">E-mail Address</span>
+                    <span class="contact-item-value">dailycitytours@itstourism.com</span>
+                </div>
+
+                <!-- Social Media -->
+                <div class="contact-item">
+                    <span class="contact-item-title" style="margin-bottom: 0.5rem;">Social Media</span>
+                    <div class="social-icons-grey">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Map Column -->
+        <aside class="contact-map-col">
+            <div class="contact-map-marker">
+                <i class="fas fa-dharmachakra fa-spin"></i>
+            </div>
+        </aside>
+    </main>
+
+    <script src="js/animations.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.add('open');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>
